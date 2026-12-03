@@ -1,4 +1,4 @@
-:::writing{variant="document" id="63823"}
+
 # E-Commerce REST API
 
 ## Project Overview
@@ -78,22 +78,20 @@ The application follows a layered architecture.
 - **Exception:** Handles application errors.
 
 ## Database Configuration
-
-Database: PostgreSQL  
-Database name: `ecommerce_db`
-
-Configure `src/main/resources/application.properties`:
-
 ```properties
 spring.datasource.url=jdbc:postgresql://localhost:5432/ecommerce_db
-spring.datasource.username=YOUR_DB_USERNAME
-spring.datasource.password=YOUR_DB_PASSWORD
+spring.datasource.username=${DB_USERNAME:postgres}
+spring.datasource.password=${DB_PASSWORD}
 
 spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 spring.jpa.properties.hibernate.format_sql=true
 
 server.port=8095
+jwt.secret=${JWT_SECRET}
+```
+
+Set the DB_USERNAME, DB_PASSWORD and JWT_SECRET environment variables before running the application. DB_USERNAME defaults to postgres.
 ```
 
 Replace the database credentials with your local values.
@@ -111,7 +109,7 @@ Replace the database credentials with your local values.
 1. Clone or download the project.
 2. Open the project in Eclipse.
 3. Create the PostgreSQL database `ecommerce_db`.
-4. Configure database credentials in `application.properties`.
+4.Set the DB_USERNAME, DB_PASSWORD and JWT_SECRET environment variables.
 5. Update the Maven project.
 6. Run `EcommerceApiApplication.java` as a Spring Boot application.
 
@@ -224,4 +222,3 @@ Other testing scenarios include authentication, cart operations, order placement
 ## Conclusion
 
 This project demonstrates the development of a structured E-Commerce Backend using Java, Spring Boot, PostgreSQL, Spring Security, JWT, and RESTful APIs. It implements essential e-commerce workflows with authentication, authorization, database persistence, validation, and exception handling.
-:::
